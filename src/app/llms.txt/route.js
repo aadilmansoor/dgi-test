@@ -19,7 +19,7 @@ async function loadCategories() {
       queryDocuments("projects", [{ field: "status", operator: "==", value: "published" }]),
       getCollection("categories"),
     ]);
-    return groupProjectsByCategory(projects.filter((p) => p.slug), categories);
+    return groupProjectsByCategory(projects.filter((p) => p.slug), categories).filter((c) => c.projects.length);
   } catch (error) {
     console.error("llms.txt: failed to load works", error);
     return [];

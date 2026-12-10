@@ -92,7 +92,7 @@ export default function TeamSection() {
     <section id="team" className="section-y px-6 lg:px-24 max-w-[1440px] mx-auto">
       {/* Section Header */}
       <div className="mb-14">
-        <h2 className="about-heading text-decograph-red mb-4">Our Team</h2>
+        <h2 className="type-h2 text-decograph-red mb-4">Our Team</h2>
         <p className="type-body text-gray-600 max-w-xl">
           Skilled designers, architects and craftsmen who bring spaces to life.
         </p>
@@ -111,8 +111,8 @@ export default function TeamSection() {
                 className="object-cover object-top"
               />
             </div>
-            <h3 className="font-medium text-gray-900">{member.name}</h3>
-            <p className="text-sm text-gray-600">{member.role}</p>
+            <h3 className="text-gray-900">{member.name}</h3>
+            <p className="type-small text-gray-600">{member.role}</p>
           </li>
         ))}
       </ul>
@@ -152,14 +152,6 @@ export default function TeamSection() {
                       on ? "" : "grayscale group-hover:grayscale-0"
                     }`}
                   />
-                  <span
-                    className={`xl:hidden absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-left text-white transition-opacity ${
-                      on ? "opacity-0" : "opacity-100"
-                    }`}
-                  >
-                    <span className="block font-medium">{member.name}</span>
-                    <span className="block text-sm text-white/80">{member.role}</span>
-                  </span>
                   <span className="absolute inset-x-0 bottom-0 h-1 bg-decograph-red scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500" />
                 </button>
 
@@ -169,10 +161,10 @@ export default function TeamSection() {
                       on ? "opacity-100 duration-500 delay-300" : "opacity-0 duration-200"
                     }`}
                   >
-                    <p className="text-xs uppercase tracking-widest text-decograph-red mb-2">{member.role}</p>
+                    <p className="type-eyebrow text-decograph-red mb-2">{member.role}</p>
                     <h3 className="type-h3 text-gray-900">{member.name}</h3>
                     <span className="block w-12 h-0.5 bg-decograph-red my-4" />
-                    <div className="space-y-3 text-sm leading-relaxed text-gray-600">
+                    <div className="space-y-3 type-small leading-relaxed text-gray-600">
                       {member.bio.map((para) => (
                         <p key={para}>{para}</p>
                       ))}

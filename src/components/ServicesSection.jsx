@@ -37,12 +37,12 @@ function ServiceCard({ service, idx }) {
       </div>
 
       {/* Title */}
-      <h3 className="service-title text-gray-900 mb-3 group-hover:text-decograph-red transition-colors leading-snug">
+      <h3 className="type-h3 text-gray-900 mb-3 group-hover:text-decograph-red transition-colors leading-snug">
         {heading}
       </h3>
 
       {/* Description */}
-      <p className="service-description text-gray-600 leading-relaxed">
+      <p className="type-small text-gray-600 leading-relaxed">
         {service.description}
       </p>
     </div>
@@ -58,7 +58,7 @@ export default function ServicesSection() {
 
   return (
     <section id="services" className="section-y px-6 lg:px-24 max-w-[1440px] mx-auto">
-      <h2 className="about-heading text-decograph-red mb-4">Services</h2>
+      <h2 className="type-h2 text-decograph-red mb-4">Services</h2>
       <p className="type-body text-gray-600 max-w-xl mb-12">
         Our services are designed to transform spaces through expert planning,
         skilled execution, and attention to detail across every stage of the project.

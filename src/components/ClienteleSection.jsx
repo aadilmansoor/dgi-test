@@ -11,7 +11,7 @@ export default function ClienteleSection() {
     return (
       <section id="clientele" className="section-y px-6 lg:px-24 max-w-[1440px] mx-auto">
         <div className="text-center mb-16">
-          <h2 className="about-heading text-decograph-red mb-4">Clientele</h2>
+          <h2 className="type-h2 text-decograph-red mb-4">Clientele</h2>
           <p className="type-body text-gray-600 max-w-xl mx-auto">
             Building long-term partnerships with leading organizations across diverse industries.
           </p>
@@ -29,7 +29,7 @@ export default function ClienteleSection() {
     <section id="clientele" className="section-y px-6 lg:px-24 max-w-[1440px] mx-auto">
       {/* Section Header */}
       <div className="text-center mb-16">
-        <h2 className="about-heading text-decograph-red mb-4">
+        <h2 className="type-h2 text-decograph-red mb-4">
           Clientele
         </h2>
         <p className="type-body text-gray-600 max-w-xl mx-auto">

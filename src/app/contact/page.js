@@ -83,7 +83,7 @@ export default function ContactPage() {
 
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
+                <label className="block type-small text-gray-900 mb-2">
                   Full Name
                 </label>
                 <input
@@ -97,7 +97,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
+                <label className="block type-small text-gray-900 mb-2">
                   Email Address
                 </label>
                 <input
@@ -111,7 +111,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
+                <label className="block type-small text-gray-900 mb-2">
                   Phone Number
                 </label>
                 <input
@@ -125,7 +125,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
+                <label className="block type-small text-gray-900 mb-2">
                   Subject
                 </label>
                 <input
@@ -139,7 +139,7 @@ export default function ContactPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-900 mb-2">
+                <label className="block type-small text-gray-900 mb-2">
                   Message
                 </label>
                 <textarea

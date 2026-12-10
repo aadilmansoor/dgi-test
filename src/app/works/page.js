@@ -87,7 +87,7 @@ export default function PortfolioPage() {
       {/* ── Intro ─────────────────────────────────────────────────────────── */}
       <section className="section-y !pb-10 md:!pb-14 px-6 lg:px-24 max-w-[1440px] mx-auto">
         <div>
-          <h2 ref={introLeftRef} className="about-heading text-decograph-red mb-4">Our Works</h2>
+          <h2 ref={introLeftRef} className="type-h2 text-decograph-red mb-4">Our Works</h2>
           <div className="w-20 h-0.5 bg-decograph-red mb-8" />
           <p ref={introRightRef} className="type-body text-gray-600 max-w-2xl">
             From residential abodes that exude comfort and style to commercial
@@ -124,7 +124,7 @@ export default function PortfolioPage() {
       {featured.length > 0 && (
         <section className="section-y !pb-0">
           <div className="px-6 lg:px-24 max-w-[1440px] mx-auto mb-14">
-            <h2 className="about-heading text-decograph-red mb-4">Featured Projects</h2>
+            <h2 className="type-h2 text-decograph-red mb-4">Featured Projects</h2>
             <div className="w-20 h-0.5 bg-decograph-red" />
           </div>
 

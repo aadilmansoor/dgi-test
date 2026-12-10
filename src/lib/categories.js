@@ -20,9 +20,10 @@ const toMillis = (timestamp) => {
 
 /**
  * Groups published projects by their category name and joins each group with
- * its category document (icon) from the `categories` collection.
- * Categories without published works are left out; works whose category has
- * no document still get a group, so nothing disappears from the site.
+ * its category document (icon, cover photo) from the `categories` collection.
+ * The cover is the category's own photo, else its newest project's cover.
+ * Categories without published works come last, with no projects; works whose
+ * category has no document still get a group, so nothing disappears from the site.
  */
 export function groupProjectsByCategory(projects = [], categories = []) {
   const categoryByName = new Map(
@@ -45,7 +46,7 @@ export function groupProjectsByCategory(projects = [], categories = []) {
         slug: category?.slug || slugify(name),
         iconSvg: category?.iconSvg || "",
         iconUrl: category?.iconUrl || "",
-        coverImage: project.coverImage || "",
+        coverImage: category?.imageUrl || project.coverImage || "",
         projects: [],
       });
     }
@@ -53,6 +54,19 @@ export function groupProjectsByCategory(projects = [], categories = []) {
     const group = groups.get(key);
     if (!group.coverImage && project.coverImage) group.coverImage = project.coverImage;
     group.projects.push(project);
+  }
+
+  for (const category of categories) {
+    const key = category.name?.trim().toLowerCase();
+    if (!key || groups.has(key)) continue;
+    groups.set(key, {
+      name: category.name.trim(),
+      slug: category.slug || slugify(category.name),
+      iconSvg: category.iconSvg || "",
+      iconUrl: category.iconUrl || "",
+      coverImage: category.imageUrl || "",
+      projects: [],
+    });
   }
 
   return [...groups.values()];

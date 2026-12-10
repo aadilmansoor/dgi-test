@@ -26,7 +26,7 @@ export default function TermsConditionsPage() {
 
         <div className="prose prose-lg max-w-none text-gray-600 space-y-12 leading-relaxed">
           <section>
-            <p className="text-xl text-gray-900 font-light mb-8">
+            <p className="text-xl text-gray-900 mb-8">
               Welcome to the Decograph Interiors website. By accessing or using our website, you agree to comply with and be bound by the following terms and conditions concerning your use of the website.
             </p>
             <p>
@@ -94,7 +94,7 @@ export default function TermsConditionsPage() {
             <p className="mb-4">
               To resolve a complaint regarding the Site or to receive further information regarding use of the Site, please contact us at:
             </p>
-            <div className="text-gray-900 font-medium">
+            <div className="text-gray-900">
               <p>Decograph Interiors</p>
               <p>England cluster X26, Office No S-12</p>
               <p>International City, Dubai, UAE</p>

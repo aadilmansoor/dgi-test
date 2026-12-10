@@ -30,9 +30,9 @@ export default function HomeAboutSection() {
           }}
         />
 
-        <p className="century-gothic text-[#767676]">
+        <p className="text-[#767676]">
           <span className="block">
-            <strong className="font-bold">Decograph Interior</strong> Design Studio is a full-service <Br />
+            <strong className="font-bold">Decograph Interiors</strong> Design Studio is a full-service <Br />
             interior design and fit-out company specializing in residential, <Br />
             commercial, retail, and hospitality spaces.
           </span>

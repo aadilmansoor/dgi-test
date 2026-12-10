@@ -67,7 +67,7 @@ export default function TrustStrip({ showTagline = false }) {
                 i < stats.length - 1 ? "md:border-r md:border-white/20" : ""
               }`}
             >
-              <span className="text-5xl lg:text-6xl font-light tracking-tight mb-3">
+              <span className="text-5xl lg:text-6xl tracking-tight mb-3">
                 <CountUp
                   target={stat.value}
                   suffix={stat.suffix}
@@ -75,7 +75,7 @@ export default function TrustStrip({ showTagline = false }) {
                   inView={inView}
                 />
               </span>
-              <span className="text-xs uppercase tracking-widest text-white/70 font-light">
+              <span className="type-eyebrow text-white/70">
                 {stat.label}
               </span>
             </div>

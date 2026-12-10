@@ -160,7 +160,7 @@ export default function Header({ isDark = false, isWhiteBg = false, hideLogo = f
           </div>
 
           {/* Left Navigation (Desktop) */}
-          <ul className="century-gothic hidden lg:flex items-center gap-0 xl:gap-1">
+          <ul className="hidden lg:flex items-center gap-0 xl:gap-1">
             {mainNavLinks.map((link) => (
               <li key={link.href}>
                 <Link
@@ -212,7 +212,7 @@ export default function Header({ isDark = false, isWhiteBg = false, hideLogo = f
       <div
         className={`fixed inset-0 bg-white z-40 transition-transform duration-500 ease-in-out lg:hidden flex flex-col justify-start items-start pt-20 px-6 ${isMenuOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
-        <ul className="century-gothic flex flex-col items-start gap-0 w-full">
+        <ul className="flex flex-col items-start gap-0 w-full">
           {mainNavLinks.map((link) => {
             const isActive = isLinkActive(link.href);
             return (
@@ -256,7 +256,7 @@ export default function Header({ isDark = false, isWhiteBg = false, hideLogo = f
 
         {/* Powered by Snapinfinity */}
         <div className="absolute bottom-8 left-6 right-6">
-          <span className="text-xs text-gray-400">
+          <span className="type-small text-gray-400">
             Powered by{" "}
             <a href="https://snapinfinity.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-decograph-red transition-colors">Snapinfinity</a>
           </span>

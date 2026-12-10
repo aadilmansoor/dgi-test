@@ -75,9 +75,9 @@ export default function PortfolioGrid() {
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
         <div className="flex items-end justify-between mb-8">
-          <h2 className="about-heading text-gray-900">Our Projects</h2>
+          <h2 className="type-h2 text-gray-900">Our Projects</h2>
           <div className="flex items-center gap-3">
-            <span className="text-sm text-gray-400 hidden sm:block">
+            <span className="type-small text-gray-400 hidden sm:block">
               {Math.min(currentIndex + slidesPerView, categories.length)} / {categories.length}
             </span>
             <button

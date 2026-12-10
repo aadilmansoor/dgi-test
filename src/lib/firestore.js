@@ -4,6 +4,7 @@ import {
   getDoc,
   getDocs,
   addDoc,
+  setDoc,
   updateDoc,
   deleteDoc,
   query,
@@ -152,35 +153,21 @@ export async function submitEnquiry(formData) {
 // Example: Newsletter Subscription
 // ============================================
 
-export async function subscribeToNewsletter(email) {
-  // Check if email already exists
-  const existing = await queryDocuments("newsletter_subscribers", [
-    { field: "email", operator: "==", value: email },
-  ]);
-  
-  if (existing.length > 0) {
-    throw new Error("Email already subscribed");
-  }
-  
-  return addDocument("newsletter_subscribers", {
-    email,
-    subscribedAt: new Date(),
-  });
-}
-
+// The subscriber's email (lower-cased) is the document id. Firestore rules
+// allow creating a subscriber but not overwriting one, so a repeat sign-up is
+// refused without the site ever reading the subscriber list.
 export async function submitSubscriptionForm(formData) {
-  // Check if email already exists
-  const existing = await queryDocuments("newsletter_subscribers", [
-    { field: "email", operator: "==", value: formData.email },
-  ]);
-  
-  if (existing.length > 0) {
-    throw new Error("Email already subscribed");
+  const email = formData.email.trim();
+  try {
+    await setDoc(doc(db, "newsletter_subscribers", email.toLowerCase()), {
+      ...formData,
+      email,
+      subscribedAt: new Date(),
+      status: "active",
+      createdAt: new Date(),
+    });
+  } catch (error) {
+    if (error.code === "permission-denied") throw new Error("Email already subscribed");
+    throw error;
   }
-  
-  return addDocument("newsletter_subscribers", {
-    ...formData,
-    subscribedAt: new Date(),
-    status: "active",
-  });
 }

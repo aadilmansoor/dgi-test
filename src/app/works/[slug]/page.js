@@ -90,7 +90,7 @@ export default function WorkDetailPage({ params }) {
         </div>
 
         <div className="mb-12 mt-12">
-          <div className="flex items-center gap-4 mb-4 text-sm text-gray-500">
+          <div className="flex items-center gap-4 mb-4 type-small text-gray-500">
             <Link
               href={categoryHref(categoryName)}
               className="bg-gray-100 px-3 py-1 rounded-full hover:text-decograph-red transition-colors"

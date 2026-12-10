@@ -8,7 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 // Same image used for both layers — grayscale underneath, full colour on top
-const PHOTO = "/images/hero/hero-1.webp";
+const PHOTO = "/images/hero/hero-15.webp";
 
 export default function CreativeSection() {
   const outerRef  = useRef(null);
@@ -121,7 +121,7 @@ export default function CreativeSection() {
 
           <div className="w-10 h-px bg-white/40 mb-6" />
 
-          <p className="text-white/65 text-sm md:text-base max-w-sm leading-relaxed helvetica-regular drop-shadow">
+          <p className="type-body text-white/65 max-w-sm drop-shadow">
             Every space begins as an idea. We transform your vision into a
             meticulously crafted environment — built to endure and inspire.
           </p>
@@ -129,7 +129,7 @@ export default function CreativeSection() {
 
         {/* ── Scroll indicator ──────────────────────────────────────── */}
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
-          <span className="text-[9px] uppercase tracking-[0.3em] text-white/35 helvetica-regular">
+          <span className="type-eyebrow text-white/35">
             Scroll
           </span>
           <div className="w-px h-10 bg-white/25" />

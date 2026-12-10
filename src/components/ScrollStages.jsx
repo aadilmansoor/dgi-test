@@ -94,7 +94,7 @@ export default function ScrollStages({ stages }) {
             <h2
               key={i}
               ref={el => (titleRefs.current[i] = el)}
-              className="absolute bottom-4 left-0 right-0 text-center px-6 deuterium-regular text-gray-900"
+              className="absolute bottom-4 left-0 right-0 text-center px-6 text-gray-900"
               style={{
                 fontSize: "clamp(1.3rem, 2.5vw, 2.2rem)",
                 willChange: "transform, opacity",
@@ -131,11 +131,11 @@ export default function ScrollStages({ stages }) {
                 willChange: "transform, opacity",
               }}
             >
-              <p className="about-text text-gray-500">{stage.description}</p>
+              <p className="type-body text-gray-500">{stage.description}</p>
               {stage.href && (
                 <Link
                   href={stage.href}
-                  className="inline-block mt-4 text-decograph-red text-sm uppercase tracking-widest hover:opacity-70 transition-opacity"
+                  className="inline-block mt-4 type-eyebrow text-decograph-red hover:opacity-70 transition-opacity"
                 >
                   {stage.linkLabel || "View"} →
                 </Link>

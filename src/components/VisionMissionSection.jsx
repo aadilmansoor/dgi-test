@@ -24,11 +24,11 @@ export default function VisionMissionSection() {
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20">
         {statements.map(({ title, paragraphs }) => (
           <div key={title} className="border-t-2 border-decograph-red pt-8">
-            <h2 className="about-heading text-decograph-red mb-6">{title}</h2>
+            <h2 className="type-h2 text-decograph-red mb-6">{title}</h2>
             {paragraphs.map((text, j) => (
               <p
                 key={j}
-                className={`about-text text-[#3d3b3b] leading-relaxed max-w-xl ${j < paragraphs.length - 1 ? "mb-4" : ""}`}
+                className={`type-body text-[#3d3b3b] leading-relaxed max-w-xl ${j < paragraphs.length - 1 ? "mb-4" : ""}`}
               >
                 {text}
               </p>

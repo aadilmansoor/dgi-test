@@ -61,7 +61,7 @@ export default function WorkCategoryPage({ params }) {
               </div>
               <BentoGridSkeleton />
             </>
-          ) : category ? (
+          ) : category?.projects.length ? (
             <WorksBentoGrid
               works={category.projects}
               icon={{ iconSvg: category.iconSvg, iconUrl: category.iconUrl }}

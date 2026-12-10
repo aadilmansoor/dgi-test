@@ -26,7 +26,7 @@ export default function PrivacyPolicyPage() {
 
         <div className="prose prose-lg max-w-none text-gray-600 space-y-12 leading-relaxed">
           <section>
-            <p className="text-xl text-gray-900 font-light mb-8">
+            <p className="text-xl text-gray-900 mb-8">
               Decograph Interiors ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or engage with our services.
             </p>
             <p>
@@ -92,7 +92,7 @@ export default function PrivacyPolicyPage() {
             <p className="mb-4">
               If you have questions or comments about this Privacy Policy, please contact us at:
             </p>
-            <div className="text-gray-900 font-medium">
+            <div className="text-gray-900">
               <p>Decograph Interiors</p>
               <p>England cluster X26, Office No S-12</p>
               <p>International City, Dubai, UAE</p>

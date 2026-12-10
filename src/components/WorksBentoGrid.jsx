@@ -55,8 +55,8 @@ const PortfolioItem = ({ coverImage, slug, title, category, icon, isRevealed, on
       {/* Desktop: CSS hover (original behavior) */}
       <div className="hidden md:flex absolute inset-0 bg-decograph-red opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-col items-center justify-center text-white pointer-events-none">
         <CategoryIcon {...icon} />
-        <span className="portfolio-title1 mt-4">{category || "Category"}</span>
-        <span className="portfolio-title2 mt-1">{title || "Project Name"}</span>
+        <span className="type-small mt-4">{category || "Category"}</span>
+        <span className="type-h3 mt-1">{title || "Project Name"}</span>
       </div>
 
       {/* Mobile: State-based reveal (persistent until another card is touched) */}
@@ -64,8 +64,8 @@ const PortfolioItem = ({ coverImage, slug, title, category, icon, isRevealed, on
         isRevealed ? "opacity-100" : "opacity-0"
       }`}>
         <CategoryIcon {...icon} />
-        <span className="portfolio-title1 mt-4">{category || "Category"}</span>
-        <span className="portfolio-title2 mt-1">{title || "Project Name"}</span>
+        <span className="type-small mt-4">{category || "Category"}</span>
+        <span className="type-h3 mt-1">{title || "Project Name"}</span>
       </div>
     </Link>
   );

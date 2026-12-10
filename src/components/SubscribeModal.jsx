@@ -432,7 +432,7 @@ export default function SubscribeModal({ onClose }) {
         {/* Bottom Row - Submit and Privacy Policy */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 mt-12 md:mt-8">
           <div>
-            <p className="text-sm text-gray-900 max-w-[280px]">
+            <p className="type-small text-gray-900 max-w-[280px]">
               Please review our{" "}
               <Link href="/privacy-policy" className="text-decograph-red underline hover:opacity-80 transition-opacity">
                 Privacy Policy
@@ -451,7 +451,7 @@ export default function SubscribeModal({ onClose }) {
               {status === "success" ? "Subscribed!" : "Submit"}
             </button>
             {status === "error" && (
-              <p className="text-red-500 text-sm mt-2">{errorMessage}</p>
+              <p className="text-red-500 type-small mt-2">{errorMessage}</p>
             )}
           </div>
         </div>

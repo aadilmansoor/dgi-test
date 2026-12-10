@@ -1,148 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Deuterium Variable Font */
-@font-face {
-  font-family: "Deuterium Variable";
-  src: url("/fonts/deuterium-variable/Deuterium_Variable.otf") format("opentype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Helvetica Neue Font Family */
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueUltraLight.ttf") format("truetype");
-  font-weight: 100;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueUltraLightItal.ttf") format("truetype");
-  font-weight: 100;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-Thin.otf") format("opentype");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-ThinItalic.otf") format("opentype");
-  font-weight: 200;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueLight.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueLightItalic.ttf") format("truetype");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-Roman.otf") format("opentype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueItalic.ttf") format("truetype");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-Medium.otf") format("opentype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueBold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeueBoldItalic.ttf") format("truetype");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-Heavy.otf") format("opentype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-HeavyItalic.otf") format("opentype");
-  font-weight: 800;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Helvetica Neue";
-  src: url("/fonts/helvetica-neue/HelveticaNeue-Black.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* High Tower Font */
-@font-face {
-  font-family: "High Tower";
-  src: url("/fonts/high-tower/HTOWERT.TTF") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* Decograph Custom Colors */
 @theme inline {
   --color-decograph-red: #721b24;
   /* Lighter brand red for text and icons on dark backgrounds (5.4:1 on the footer) */
   --color-decograph-red-light: #d65c68;
-  /* One typeface site-wide (see --font-brand below); the old family names
-     all point at it so existing classes pick it up. */
-  --font-serif: var(--font-brand);
-  --font-deuterium: var(--font-brand);
-  --font-helvetica: var(--font-brand);
-  --font-hightower: var(--font-brand);
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -300,16 +163,13 @@
     line-height: 1.05;
     letter-spacing: -0.01em;
   }
-  .type-h2,
-  .about-heading {                /* section titles */
+  .type-h2 {                      /* section titles */
     font-family: var(--font-brand);
     font-weight: 400;
     font-size: clamp(2rem, 3vw, 2.75rem);
     line-height: 1.1;
   }
-  .type-h3,
-  .service-title,
-  .portfolio-title2 {             /* card and item titles */
+  .type-h3 {                      /* card and item titles */
     font-family: var(--font-brand);
     font-weight: 400;
     font-size: clamp(1.25rem, 1.6vw, 1.5rem);
@@ -321,31 +181,17 @@
     letter-spacing: 0.3em;
     text-transform: uppercase;
   }
-  .type-body,
-  .about-text {                   /* paragraphs */
+  .type-body {                    /* paragraphs */
     font-family: var(--font-brand);
     font-weight: 400;
     font-size: clamp(1rem, 1.05vw, 1.125rem);
     line-height: 1.7;
   }
-  .service-description,
-  .portfolio-title1 {             /* captions and small print */
+  .type-small {                   /* captions, labels, footer and small print */
     font-family: var(--font-brand);
     font-weight: 400;
-    font-size: 0.95rem;
-  }
-
-  /* Older font classes, kept so existing markup renders in the brand face */
-  .century-gothic,
-  .hightower,
-  .deuterium-thin, .deuterium-extralight, .deuterium-light, .deuterium-regular, .deuterium-medium,
-  .helvetica-ultralight, .helvetica-thin, .helvetica-light, .helvetica-regular, .helvetica-medium {
-    font-family: var(--font-brand);
-  }
-  .deuterium-semibold, .deuterium-bold, .deuterium-extrabold, .deuterium-black,
-  .helvetica-bold, .helvetica-heavy, .helvetica-black {
-    font-family: var(--font-brand);
-    font-weight: 700;
+    font-size: 0.875rem;
+    line-height: 1.6;
   }
 
   /* ── Buttons: one outlined pill, in three colourways ── */

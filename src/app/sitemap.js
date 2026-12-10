@@ -34,7 +34,7 @@ export default async function sitemap() {
       priority: 0.7,
     }));
 
-  const categoryUrls = groupProjectsByCategory(projects, categories).map((category) => ({
+  const categoryUrls = groupProjectsByCategory(projects, categories).filter((c) => c.projects.length).map((category) => ({
     url: `${SITE_URL}/works/category/${category.slug}`,
     // A category changes whenever one of its works does.
     lastModified: new Date(Math.max(...category.projects.map((p) => toDate(p.updatedAt || p.createdAt).getTime()))),

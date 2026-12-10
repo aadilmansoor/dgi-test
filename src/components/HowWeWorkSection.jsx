@@ -42,7 +42,7 @@ export default function HowWeWorkSection() {
       <div className="max-w-[1440px] mx-auto">
         {/* Section Header */}
         <div className="mb-16 max-w-2xl">
-          <h2 className="about-heading text-decograph-red mb-6">How Do We Work</h2>
+          <h2 className="type-h2 text-decograph-red mb-6">How Do We Work</h2>
           <p className="type-body text-gray-600 mb-4">
             To achieve our primary objective of ensuring client satisfaction, we
             meticulously follow a series of steps aimed at achieving perfection
@@ -75,13 +75,13 @@ export default function HowWeWorkSection() {
               />
 
               <div className="relative p-8 text-white">
-                <span className="block text-sm tracking-[0.2em] text-white/60 mb-3">
+                <span className="block type-eyebrow text-white/60 mb-3">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
-                <h3 className="service-title text-white mb-5">{phase.title}</h3>
+                <h3 className="type-h3 text-white mb-5">{phase.title}</h3>
                 <ul className="space-y-2 border-t border-white/25 pt-5">
                   {phase.steps.map((step) => (
-                    <li key={step} className="flex items-start gap-3 text-white/85 font-light">
+                    <li key={step} className="flex items-start gap-3 text-white/85">
                       <span className="mt-[0.6em] w-3 h-px bg-white/70 shrink-0" aria-hidden="true" />
                       {step}
                     </li>

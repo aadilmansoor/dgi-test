@@ -12,7 +12,7 @@ export default function PortfolioPreviewSection() {
     <section id="portfolio" className="section-y px-6 lg:px-24 max-w-[1440px] mx-auto">
       {/* Section Header */}
       <div className="flex items-end justify-between gap-6 mb-12">
-        <h2 className="about-heading text-decograph-red">Projects</h2>
+        <h2 className="type-h2 text-decograph-red">Projects</h2>
         <Link
           href="/works"
           className="btn btn-outline shrink-0"

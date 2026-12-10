@@ -119,7 +119,7 @@ export default function SearchableSelect({
                 index === highlightedIndex
                   ? "bg-gray-100"
                   : "hover:bg-gray-50"
-              } ${option === value ? "bg-gray-50 font-medium" : ""}`}
+              } ${option === value ? "bg-gray-50" : ""}`}
             >
               {option}
             </div>
@@ -129,7 +129,7 @@ export default function SearchableSelect({
 
       {isOpen && filteredOptions.length === 0 && searchTerm && (
         <div className="absolute z-50 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg">
-          <div className="px-4 py-2 text-gray-500 text-sm">
+          <div className="px-4 py-2 text-gray-500 type-small">
             No results found
           </div>
         </div>

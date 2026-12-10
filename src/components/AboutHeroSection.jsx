@@ -86,12 +86,12 @@ export default function AboutHeroSection() {
           <h2 className="type-h2 text-decograph-red mb-8">
             Where spaces transform and dreams come to life
           </h2>
-          <p className="about-text text-gray-700 leading-relaxed mb-5">
+          <p className="type-body text-gray-700 leading-relaxed mb-5">
             With a sharp eye for design and an unwavering commitment to
             precision, we turn ordinary environments into extraordinary
             experiences.
           </p>
-          <p className="about-text text-gray-700 leading-relaxed">
+          <p className="type-body text-gray-700 leading-relaxed">
             Our work spans retail, residential and commercial interiors, with a
             full suite of services from interior design to civil works and MEP
             (mechanical, electrical and plumbing).

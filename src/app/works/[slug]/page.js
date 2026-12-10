@@ -52,19 +52,19 @@ export default function WorkDetailPage({ params }) {
       {/* Content */}
       <main className="max-w-[1280px] mx-auto px-4 lg:px-12 py-12">
         {/* Navigation Bar */}
-        <div className="flex items-center justify-between py-4 border-b border-gray-900">
+        <div className="flex items-center justify-between gap-4 py-4 border-b border-gray-900">
           <Link
             href={categoryHref(categoryName)}
-            className="flex items-center gap-2 text-gray-900 hover:text-decograph-red transition-colors"
+            className="flex min-w-0 items-center gap-2 text-gray-900 hover:text-decograph-red transition-colors"
           >
-            <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-6 h-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
-            <span className="text-xl">{categoryName}</span>
+            <span className="truncate text-xl">{categoryName}</span>
           </Link>
           <button 
             onClick={() => setIsMoreInfoOpen(!isMoreInfoOpen)}
-            className="flex items-center gap-2 text-gray-900 hover:text-decograph-red transition-colors"
+            className="flex shrink-0 items-center gap-2 whitespace-nowrap text-gray-900 hover:text-decograph-red transition-colors"
           >
             <svg 
               className={`w-6 h-6 transition-transform duration-300 ${isMoreInfoOpen ? 'rotate-45' : ''}`} 

@@ -17,6 +17,8 @@ export default function CategoryTile({ name, slug, coverImage, image, href, size
   return (
     <Link
       href={href ?? `/works/category/${slug}`}
+      // Lets the category page's back arrow return to this exact scroll spot.
+      onClick={() => sessionStorage.setItem("dgi:categoryFrom", window.location.pathname)}
       className="group relative block aspect-[4/3] overflow-hidden bg-gray-200 [container-type:inline-size] md:aspect-[634/676]"
     >
       {src && (

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, use } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SubscribeModal from "@/components/SubscribeModal";
@@ -12,6 +13,16 @@ import { useWorkCategories } from "@/hooks/useWorkCategories";
 
 export default function WorkCategoryPage({ params }) {
   const { category: slug } = use(params);
+  const router = useRouter();
+
+  // Opened from the Portfolio page: step back in history so the browser
+  // restores the scroll position instead of loading /works at the top.
+  const backToWorks = (e) => {
+    if (sessionStorage.getItem("dgi:categoryFrom") !== "/works") return;
+    e.preventDefault();
+    sessionStorage.removeItem("dgi:categoryFrom");
+    router.back();
+  };
   const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
   const { data: categories, isLoading } = useWorkCategories();
   const category = categories.find((c) => c.slug === slug);
@@ -32,9 +43,10 @@ export default function WorkCategoryPage({ params }) {
           <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-gray-900">
             <Link
               href="/works"
-              className="flex items-center gap-2 text-gray-900 hover:text-decograph-red transition-colors"
+              onClick={backToWorks}
+              className="flex shrink-0 items-center gap-2 whitespace-nowrap text-gray-900 hover:text-decograph-red transition-colors"
             >
-              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-6 h-6 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
               <span className="text-xl">Our Work</span>

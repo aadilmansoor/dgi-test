@@ -8,6 +8,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SubscribeModal from "@/components/SubscribeModal";
 import PortalPopup from "@/components/PortalPopup";
+import ImageLightbox from "@/components/ImageLightbox";
 import { useProject } from "@/hooks/useProject";
 import { categoryHref } from "@/lib/categories";
 
@@ -35,6 +36,7 @@ export default function WorkDetailPage({ params }) {
   const { data: project, isLoading } = useProject(slug || "");
   const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
   const [isMoreInfoOpen, setIsMoreInfoOpen] = useState(false);
+  const [viewing, setViewing] = useState(null); // gallery index open in the lightbox
 
 
   if (isLoading) {
@@ -161,16 +163,19 @@ export default function WorkDetailPage({ params }) {
         {galleryImages.length > 0 && (
           <div className="mb-16 grid grid-cols-1 gap-4 lg:hidden">
             {galleryImages.map((img, idx) => (
-              <div
+              <button
+                type="button"
                 key={idx}
-                className="relative rounded-lg overflow-hidden bg-gray-100 aspect-[4/3]"
+                onClick={() => setViewing(idx)}
+                aria-label={`View ${project.title} image ${idx + 1}`}
+                className="relative rounded-lg overflow-hidden bg-gray-100 aspect-[4/3] cursor-zoom-in"
               >
                 <img
                   src={img.imageUrl}
                   alt={`${project.title} gallery ${idx + 1}`}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                 />
-              </div>
+              </button>
             ))}
           </div>
         )}
@@ -192,9 +197,12 @@ export default function WorkDetailPage({ params }) {
                   }}
                 >
                   {block.map((img, i) => (
-                    <div
+                    <button
+                      type="button"
                       key={i}
-                      className="relative rounded-lg overflow-hidden bg-gray-100"
+                      onClick={() => setViewing(g * 14 + i)}
+                      aria-label={`View ${project.title} image ${g * 14 + i + 1}`}
+                      className="relative rounded-lg overflow-hidden bg-gray-100 cursor-zoom-in"
                       style={{ gridArea: "abcdefghijklmn"[i] }}
                     >
                       <img
@@ -203,12 +211,22 @@ export default function WorkDetailPage({ params }) {
                         loading={g === 0 ? "eager" : "lazy"}
                         className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
                       />
-                    </div>
+                    </button>
                   ))}
                 </div>
               );
             })}
           </div>
+        )}
+
+        {viewing !== null && (
+          <ImageLightbox
+            images={galleryImages.map((img) => img.imageUrl)}
+            index={viewing}
+            onIndex={setViewing}
+            onClose={() => setViewing(null)}
+            alt={project.title}
+          />
         )}
       </main>
 

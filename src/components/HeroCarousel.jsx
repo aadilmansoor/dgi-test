@@ -11,17 +11,22 @@ const builtInClips = (res) =>
 // The split clips managed in the dashboard ("hero_videos"), in their set
 // order; phones get the smaller mobileUrl copy when there is one. The joined
 // "single" doc, if present, is ignored here. Without any clips, the built-in
-// ones play.
+// ones play. The poster is the first clip's own saved frame (thumbUrl), shown
+// while that clip loads; if the clip has none, there is no poster (black), so
+// it can never show the wrong frame.
 async function loadClips(isMobile) {
   try {
     const docs = (await getCollection("hero_videos"))
       .filter((d) => d.url && !d.single)
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     if (docs.length) {
-      return docs.map((d) => (isMobile && d.mobileUrl) || d.url);
+      return {
+        urls: docs.map((d) => (isMobile && d.mobileUrl) || d.url),
+        poster: docs[0].thumbUrl || null,
+      };
     }
   } catch {}
-  return builtInClips(isMobile ? 720 : 1080);
+  return { urls: builtInClips(isMobile ? 720 : 1080), poster: null };
 }
 
 // Home hero: the clips play one after another, pinned behind the page while
@@ -38,6 +43,7 @@ export default function HeroCarousel() {
   const [front, setFront] = useState(0);         // slot on top
   const [behind, setBehind] = useState(null);     // previous slot, kept a moment under the cut
   const [started, setStarted] = useState(false);  // first clip is playing
+  const [poster, setPoster] = useState(null);     // first clip's frame, shown while it loads
 
   useEffect(() => {
     const slots = [slotARef.current, slotBRef.current];
@@ -92,8 +98,9 @@ export default function HeroCarousel() {
       };
     });
 
-    loadClips(isMobile).then((urls) => {
+    loadClips(isMobile).then(({ urls, poster }) => {
       if (cancelled) return;
+      setPoster(poster);
       clips = urls;
       load(0, 0);
       slots[0].addEventListener("playing", () => setStarted(true), { once: true });
@@ -124,6 +131,16 @@ export default function HeroCarousel() {
 
   return (
     <section className="fixed inset-0 h-screen z-0 bg-black overflow-hidden">
+      {/* First clip's own saved frame, shown at once while the clip loads; the
+          video fades in over it. Black when the clip has no saved frame. */}
+      {poster && (
+        <img
+          src={poster}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 z-0 w-full h-full object-cover"
+        />
+      )}
       <video ref={slotARef} {...slotProps(0)} />
       <video ref={slotBRef} {...slotProps(1)} />
 

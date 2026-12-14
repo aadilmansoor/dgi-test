@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useRef, useLayoutEffect, useEffect } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Header from "@/components/Header";
@@ -9,6 +8,7 @@ import Footer from "@/components/Footer";
 import SubscribeModal from "@/components/SubscribeModal";
 import PortalPopup from "@/components/PortalPopup";
 import CategoryTile from "@/components/CategoryTile";
+import { TILE_GRID, WorksGridSkeleton } from "@/components/WorksGrid";
 import RevealRow from "@/components/RevealRow";
 import ContactCtaSection from "@/components/ContactCtaSection";
 import { useWorkCategories } from "@/hooks/useWorkCategories";
@@ -22,10 +22,6 @@ export default function PortfolioPage() {
   const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
   const { data: categories, isLoading } = useWorkCategories();
 
-  const heroImgRef   = useRef(null);
-  const heroTitleRef = useRef(null);
-  const heroSubRef   = useRef(null);
-  const heroLineRef  = useRef(null);
   const introLeftRef = useRef(null);
   const introRightRef = useRef(null);
 
@@ -36,16 +32,6 @@ export default function PortfolioPage() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(heroImgRef.current, { scale: 1.1 }, { scale: 1, duration: 3.5, ease: "power2.out" });
-      gsap.from(heroTitleRef.current, {
-        clipPath: "inset(0 0 100% 0)", y: 32, duration: 1.5, ease: "power3.out", delay: 0.3,
-      });
-      gsap.from(heroSubRef.current, {
-        opacity: 0, y: 14, letterSpacing: "0.7em", duration: 1.2, ease: "power3.out", delay: 1.1,
-      });
-      gsap.from(heroLineRef.current, {
-        scaleX: 0, duration: 1.4, ease: "power3.inOut", delay: 1.5, transformOrigin: "center center",
-      });
       gsap.from(introLeftRef.current, {
         clipPath: "inset(0 0 100% 0)", y: 20, duration: 1.2, ease: "power3.out",
         scrollTrigger: { trigger: introLeftRef.current, start: "top 82%" },
@@ -64,30 +50,13 @@ export default function PortfolioPage() {
   }, [isLoading, categories]);
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header isWhiteBg={false} isDark={false} hideOnScrollDown={true} />
-
-      {/* ── Hero ──────────────────────────────────────────────────────────── */}
-      <section className="relative h-screen w-full overflow-hidden">
-        <div ref={heroImgRef} className="absolute inset-0">
-          <Image src="/images/build/build-hero-cover.webp" alt="Portfolio" fill priority unoptimized className="object-cover object-center" />
-        </div>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.65) 100%)" }} />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-          <h1 ref={heroTitleRef} className="type-display text-white">
-            Portfolio
-          </h1>
-          <p ref={heroSubRef} className="type-eyebrow text-white/60 mt-7">
-            Decograph Interiors
-          </p>
-          <div ref={heroLineRef} className="w-24 h-px bg-white/30 mt-8" />
-        </div>
-      </section>
+    <div className="min-h-screen bg-white pt-14 md:pt-16">
+      <Header isWhiteBg={true} isDark={true} />
 
       {/* ── Intro ─────────────────────────────────────────────────────────── */}
       <section className="section-y !pb-10 md:!pb-14 px-6 lg:px-24 max-w-[1440px] mx-auto">
         <div>
-          <h2 ref={introLeftRef} className="type-h2 text-decograph-red mb-4">Our Works</h2>
+          <h1 ref={introLeftRef} className="type-h2 text-decograph-red mb-4">Our Works</h1>
           <div className="w-20 h-0.5 bg-decograph-red mb-8" />
           <p ref={introRightRef} className="type-body text-gray-600 max-w-2xl">
             From residential abodes that exude comfort and style to commercial
@@ -101,13 +70,9 @@ export default function PortfolioPage() {
       <section className="pb-16 md:pb-24 px-4 lg:px-8">
         <div className="max-w-[1400px] mx-auto">
           {isLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="aspect-[4/3] md:aspect-[634/676] bg-gray-100 animate-pulse" />
-              ))}
-            </div>
+            <WorksGridSkeleton />
           ) : categories.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+            <div className={TILE_GRID}>
               {categories.map((category) => (
                 <CategoryTile key={category.slug} {...category} />
               ))}

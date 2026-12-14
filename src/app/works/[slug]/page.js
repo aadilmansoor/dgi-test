@@ -11,6 +11,25 @@ import PortalPopup from "@/components/PortalPopup";
 import { useProject } from "@/hooks/useProject";
 import { categoryHref } from "@/lib/categories";
 
+// Desktop gallery layouts by image count: rows of a 4-column grid, each
+// letter one image (a = first). Every cell is filled, whatever the count.
+const GALLERY_LAYOUTS = {
+  1: ["a a a a", "a a a a"],
+  2: ["a a b b", "a a b b"],
+  3: ["a a b b", "a a c c"],
+  4: ["a a b b", "a a c d"],
+  5: ["a b b c", "d b b e"],
+  6: ["a a b b", "a a c c", "d d e f"],
+  7: ["a a b c", "a a d d", "e f g g"],
+  8: ["a b b c", "d b b e", "f f g h"],
+  9: ["a b b c", "d b b e", "f g h i"],
+  10: ["a a b c", "a a d e", "f g h h", "i j h h"],
+  11: ["a a b c", "a a d e", "f g g h", "i j k h"],
+  12: ["a b c d", "e f f g", "h f f i", "j k l l"],
+  13: ["a a b c", "a a d e", "f g h h", "i j h h", "k l m m"],
+  14: ["a a b c", "a a d e", "f g h h", "i j h h", "k l m n"],
+};
+
 export default function WorkDetailPage({ params }) {
   const { slug } = use(params);  
   const { data: project, isLoading } = useProject(slug || "");
@@ -156,29 +175,36 @@ export default function WorkDetailPage({ params }) {
           </div>
         )}
 
-        {/* Bento Gallery Grid - Desktop only (First 4 images) */}
+        {/* Desktop gallery: a set layout for each count up to 14 (GALLERY_LAYOUTS).
+            Past 14, the rest start a new block with the layout for what's left. */}
         {galleryImages.length > 0 && (
-          <div 
-            className="mb-16 gap-4 hidden lg:grid"
-            style={{
-              gridTemplateAreas: `"a a b b" "a a c d"`,
-              gridTemplateColumns: '1fr 1fr 1fr 1fr',
-              gridTemplateRows: '250px 250px',
-            }}
-          >
-            {galleryImages.slice(0, 4).map((img, idx) => {
-              const areas = ['a', 'b', 'c', 'd'];
+          <div className="mb-16 hidden lg:flex flex-col gap-4">
+            {Array.from({ length: Math.ceil(galleryImages.length / 14) }, (_, g) => {
+              const block = galleryImages.slice(g * 14, g * 14 + 14);
+              const rows = GALLERY_LAYOUTS[block.length];
               return (
                 <div
-                  key={idx}
-                  className="relative rounded-lg overflow-hidden bg-gray-100"
-                  style={{ gridArea: areas[idx] }}
+                  key={g}
+                  className="grid grid-cols-4 gap-4"
+                  style={{
+                    gridTemplateAreas: rows.map((r) => `"${r}"`).join(" "),
+                    gridTemplateRows: `repeat(${rows.length}, 240px)`,
+                  }}
                 >
-                  <img
-                    src={img.imageUrl}
-                    alt={`${project.title} gallery ${idx + 1}`}
-                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  />
+                  {block.map((img, i) => (
+                    <div
+                      key={i}
+                      className="relative rounded-lg overflow-hidden bg-gray-100"
+                      style={{ gridArea: "abcdefghijklmn"[i] }}
+                    >
+                      <img
+                        src={img.imageUrl}
+                        alt={`${project.title} gallery ${g * 14 + i + 1}`}
+                        loading={g === 0 ? "eager" : "lazy"}
+                        className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                      />
+                    </div>
+                  ))}
                 </div>
               );
             })}

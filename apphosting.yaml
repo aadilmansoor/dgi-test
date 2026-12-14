@@ -30,3 +30,12 @@ env:
   - variable: NEXT_PUBLIC_FIREBASE_APP_ID
     value: "G-GF7MMFN950"
     availability: [BUILD, RUNTIME]
+
+  # Email (Resend). Team alerts for enquiries and newsletter sign-ups go to
+  # NOTIFY_EMAIL; the API key lives in Cloud Secret Manager.
+  - variable: NOTIFY_EMAIL
+    value: snapinfinity2024@gmail.com
+    availability: [RUNTIME]
+  - variable: RESEND_API_KEY
+    secret: RESEND_API_KEY
+    availability: [RUNTIME]

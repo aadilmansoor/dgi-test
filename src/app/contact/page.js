@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SubscribeModal from "@/components/SubscribeModal";
 import PortalPopup from "@/components/PortalPopup";
-import { submitEnquiry } from "@/lib/firestore";
+import { postForm } from "@/lib/utils";
 
 export default function ContactPage() {
   const [isSubscribeOpen, setIsSubscribeOpen] = useState(false);
@@ -30,7 +30,7 @@ export default function ContactPage() {
     setSubmitStatus(null);
 
     try {
-      await submitEnquiry(formData);
+      await postForm("/api/enquiry", formData);
       setSubmitStatus("success");
       // Reset form on success
       setFormData({

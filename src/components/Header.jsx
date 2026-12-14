@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { handleAboutLinkClick } from "@/lib/aboutNav";
 
 const mainNavLinks = [
   { href: "/about", label: "We Are" },
@@ -165,7 +164,6 @@ export default function Header({ isDark = false, isWhiteBg = false, hideLogo = f
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={link.href === "/about" ? (e) => handleAboutLinkClick(e, pathname) : undefined}
                   className={navLinkClass(link.href)}
                 >
                   {link.label}
@@ -219,10 +217,7 @@ export default function Header({ isDark = false, isWhiteBg = false, hideLogo = f
               <li key={link.href} className="w-full text-left">
                 <Link
                   href={link.href}
-                  onClick={(e) => {
-                    setIsMenuOpen(false);
-                    if (link.href === "/about") handleAboutLinkClick(e, pathname);
-                  }}
+                  onClick={() => setIsMenuOpen(false)}
                   className={`text-5xl font-normal ${isActive ? "text-decograph-red" : "text-black"} hover:text-decograph-red transition-colors uppercase leading-[0.95] block w-full`}
                 >
                   {link.label}

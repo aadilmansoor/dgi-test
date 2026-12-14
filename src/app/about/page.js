@@ -12,11 +12,11 @@ import ClienteleSection from "@/components/ClienteleSection";
 import ContactCtaSection from "@/components/ContactCtaSection";
 import Footer from "@/components/Footer";
 
-// After the hero, sections follow the company profile's order.
+// After the introduction, sections follow the company profile's order.
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <Header isWhiteBg={false} isDark={false} hideOnScrollDown={true} />
+    <div className="min-h-screen bg-white pt-14 md:pt-16">
+      <Header isWhiteBg={true} isDark={true} />
 
       <AboutHeroSection />
       <VisionMissionSection />

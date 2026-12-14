@@ -1,8 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { handleAboutLinkClick } from "@/lib/aboutNav";
 
 const footerLinks = [
   { href: "/about", label: "We Are" },
@@ -13,7 +11,6 @@ const footerLinks = [
 ];
 
 export default function Footer({ onSubscribeClick }) {
-  const pathname = usePathname();
 
   return (
     <footer className="bg-gray-950 text-white">
@@ -70,7 +67,6 @@ export default function Footer({ onSubscribeClick }) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      onClick={link.href === "/about" ? (e) => handleAboutLinkClick(e, pathname) : undefined}
                       className="text-gray-400 type-small hover:text-white transition-colors">
                       {link.label}
                     </Link>

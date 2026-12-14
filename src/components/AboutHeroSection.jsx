@@ -1,9 +1,4 @@
-"use client";
-
-import { useRef, useLayoutEffect } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ABOUT_HERO_REPLAY } from "@/lib/aboutNav";
 
 // The Decograph mark itself (Group 36.png, 170 × 305) is the mask, so the
 // shape matches the logo exactly. The photo shows through the "d"; the tail
@@ -21,71 +16,16 @@ const maskStyle = {
   maskRepeat: "no-repeat",
 };
 
-// Full-screen hero in the same style as the Portfolio page, followed by the
-// studio's introduction beside a photo set inside the brand "d".
+// The studio's introduction beside a photo set inside the brand "d".
 export default function AboutHeroSection() {
-  const heroImgRef   = useRef(null);
-  const heroTitleRef = useRef(null);
-  const heroSubRef   = useRef(null);
-  const heroLineRef  = useRef(null);
-
-  useLayoutEffect(() => {
-    let ctx;
-    const playIntro = () => {
-      ctx?.revert();
-      ctx = gsap.context(() => {
-        gsap.fromTo(heroImgRef.current, { scale: 1.1 }, { scale: 1, duration: 3.5, ease: "power2.out" });
-        gsap.from(heroTitleRef.current, {
-          clipPath: "inset(0 0 100% 0)", y: 32, duration: 1.5, ease: "power3.out", delay: 0.3,
-        });
-        gsap.from(heroSubRef.current, {
-          opacity: 0, y: 14, letterSpacing: "0.7em", duration: 1.2, ease: "power3.out", delay: 1.1,
-        });
-        gsap.from(heroLineRef.current, {
-          scaleX: 0, duration: 1.4, ease: "power3.inOut", delay: 1.5, transformOrigin: "center center",
-        });
-      });
-    };
-    playIntro();
-    window.addEventListener(ABOUT_HERO_REPLAY, playIntro);
-    return () => {
-      window.removeEventListener(ABOUT_HERO_REPLAY, playIntro);
-      ctx.revert();
-    };
-  }, []);
-
   return (
     <>
-      {/* ── Hero ──────────────────────────────────────────────────────────── */}
-      <section className="relative h-screen w-full overflow-hidden">
-        <div ref={heroImgRef} className="absolute inset-0">
-          <Image
-            src="/images/hero/hero-9.webp"
-            alt="A Decograph bedroom with a sculpted headboard, brass chandelier and city view"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-center"
-          />
-        </div>
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.65) 100%)" }} />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-          <h1 ref={heroTitleRef} className="type-display text-white">
-            About Us
-          </h1>
-          <p ref={heroSubRef} className="type-eyebrow text-white/60 mt-7">
-            Decograph Interiors
-          </p>
-          <div ref={heroLineRef} className="w-24 h-px bg-white/30 mt-8" />
-        </div>
-      </section>
-
       {/* ── Introduction ──────────────────────────────────────────────────── */}
       <section className="section-y px-6 lg:px-24 max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-14 lg:gap-20 items-center">
         <div className="max-w-xl">
-          <h2 className="type-h2 text-decograph-red mb-8">
+          <h1 className="type-h2 text-decograph-red mb-8">
             Where spaces transform and dreams come to life
-          </h2>
+          </h1>
           <p className="type-body text-gray-700 leading-relaxed mb-5">
             With a sharp eye for design and an unwavering commitment to
             precision, we turn ordinary environments into extraordinary
@@ -115,7 +55,7 @@ export default function AboutHeroSection() {
               className="object-cover object-[30%_40%]"
               // Crops out the white curtain on the right edge and the pale wall on
               // the left, which would otherwise blend into the white page.
-              style={{ transform: "scale(1.2)", transformOrigin: "30% 40%" }}
+              style={{ transform: "scale(1.2)", transformOrigin: "30% 40%", filter: "grayscale(1)" }}
             />
           </div>
           <div

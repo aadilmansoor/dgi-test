@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { X, Loader2 } from "lucide-react";
 import SearchableSelect from "./SearchableSelect";
-import { submitSubscriptionForm } from "@/lib/firestore";
+import { postForm } from "@/lib/utils";
 
 const industries = [
   "Industry",
@@ -311,7 +311,7 @@ export default function SubscribeModal({ onClose }) {
     setErrorMessage("");
 
     try {
-      await submitSubscriptionForm(formData);
+      await postForm("/api/subscribe", formData);
       setStatus("success");
       // Close modal after success message is shown
       setTimeout(() => {

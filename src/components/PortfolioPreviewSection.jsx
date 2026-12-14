@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import CategoryTile from "@/components/CategoryTile";
+import { TILE_GRID, WorksGridSkeleton } from "@/components/WorksGrid";
 import { useWorkCategories } from "@/hooks/useWorkCategories";
 
 // Project categories, in the order they appear in the company profile.
@@ -21,15 +22,15 @@ export default function PortfolioPreviewSection() {
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-        {isLoading
-          ? [...Array(6)].map((_, i) => (
-              <div key={i} className="aspect-[4/3] md:aspect-[634/676] bg-gray-100 animate-pulse" />
-            ))
-          : categories.map((category) => (
-              <CategoryTile key={category.slug} {...category} />
-            ))}
-      </div>
+      {isLoading ? (
+        <WorksGridSkeleton />
+      ) : (
+        <div className={TILE_GRID}>
+          {categories.map((category) => (
+            <CategoryTile key={category.slug} {...category} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

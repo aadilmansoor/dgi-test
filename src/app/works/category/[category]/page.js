@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import SubscribeModal from "@/components/SubscribeModal";
 import PortalPopup from "@/components/PortalPopup";
 import CategoryIcon from "@/components/CategoryIcon";
-import WorksBentoGrid, { BentoGridSkeleton } from "@/components/WorksBentoGrid";
+import WorksGrid, { WorksGridSkeleton } from "@/components/WorksGrid";
 import { useWorkCategories } from "@/hooks/useWorkCategories";
 
 export default function WorkCategoryPage({ params }) {
@@ -65,19 +65,9 @@ export default function WorkCategoryPage({ params }) {
           </div>
 
           {isLoading ? (
-            <>
-              <div className="md:hidden space-y-3">
-                {[...Array(5)].map((_, i) => (
-                  <div key={i} className="h-64 bg-gray-100 animate-pulse w-full"></div>
-                ))}
-              </div>
-              <BentoGridSkeleton />
-            </>
+            <WorksGridSkeleton />
           ) : category?.projects.length ? (
-            <WorksBentoGrid
-              works={category.projects}
-              icon={{ iconSvg: category.iconSvg, iconUrl: category.iconUrl }}
-            />
+            <WorksGrid works={category.projects} />
           ) : (
             <div className="text-center py-20 text-gray-500">
               <p className="mb-4">This category has no works yet.</p>

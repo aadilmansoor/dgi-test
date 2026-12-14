@@ -3,47 +3,131 @@
 import { useEffect, useRef, useState } from "react";
 import { getCollection } from "@/lib/firestore";
 
-// Home hero: the video set in the dashboard (hero_videos/single), pinned
-// behind the page while the content scrolls up over it. It streams, so it
-// starts playing before it has fully downloaded, and loops. Phones get the
-// smaller mobileUrl copy when there is one.
+// Built-in clips, used when the dashboard has no hero videos (or Firestore
+// fails): 1080p for desktop and 720p for phones.
+const builtInClips = (res) =>
+  Array.from({ length: 11 }, (_, i) => `/videos/hero/${res}/${String(i + 1).padStart(2, "0")}.webm`);
+
+// The split clips managed in the dashboard ("hero_videos"), in their set
+// order; phones get the smaller mobileUrl copy when there is one. The joined
+// "single" doc, if present, is ignored here. Without any clips, the built-in
+// ones play.
+async function loadClips(isMobile) {
+  try {
+    const docs = (await getCollection("hero_videos"))
+      .filter((d) => d.url && !d.single)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    if (docs.length) {
+      return docs.map((d) => (isMobile && d.mobileUrl) || d.url);
+    }
+  } catch {}
+  return builtInClips(isMobile ? 720 : 1080);
+}
+
+// Home hero: the clips play one after another, pinned behind the page while
+// the content scrolls up over it.
+//
+// Two <video> slots take turns: while one plays, the next clip is already
+// loading in the other, hidden one. When a clip ends, the next one cuts in
+// straight away, so consecutive clips play as one continuous shot and the
+// browser never has to blank a video while it loads a new file. If the next
+// clip isn't ready yet, the current one holds its last frame until it is.
 export default function HeroCarousel() {
-  const videoRef = useRef(null);
-  const [started, setStarted] = useState(false);
+  const slotARef = useRef(null);
+  const slotBRef = useRef(null);
+  const [front, setFront] = useState(0);         // slot on top
+  const [behind, setBehind] = useState(null);     // previous slot, kept a moment under the cut
+  const [started, setStarted] = useState(false);  // first clip is playing
 
   useEffect(() => {
-    const video = videoRef.current;
+    const slots = [slotARef.current, slotBRef.current];
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    let clips = [];
     let cancelled = false;
+    const clipIn = [0, 1];  // clip index loaded in each slot
+    let frontSlot = 0;
+    let switching = false;
+    let queueTimer;
 
-    getCollection("hero_videos")
-      .then((docs) => {
-        const hero = docs.find((d) => d.single && d.url);
-        if (cancelled || !hero) return;
-        video.src = (isMobile && hero.mobileUrl) || hero.url;
-        video.play().catch(() => {});
-      })
-      .catch(() => {});
+    const load = (slot, clip) => {
+      clipIn[slot] = clip;
+      slots[slot].src = clips[clip];
+      slots[slot].load();
+    };
+
+    const swap = () => {
+      if (switching) return;
+      const back = 1 - frontSlot;
+      const next = slots[back];
+      // Not buffered yet: wait for it (the playing clip holds its last frame)
+      if (next.readyState < 3) {
+        next.addEventListener("canplay", swap, { once: true });
+        return;
+      }
+      switching = true;
+      next.currentTime = 0;
+      next.play().catch(() => {});
+      const old = frontSlot;
+      frontSlot = back;
+      setBehind(old); // its last frame stays underneath until the new clip has painted
+      setFront(back);
+
+      // Then queue the clip after next in the slot that just finished
+      queueTimer = setTimeout(() => {
+        setBehind(null);
+        slots[old].pause();
+        load(old, (clipIn[back] + 1) % clips.length);
+        switching = false;
+      }, 150);
+    };
+
+    const listeners = slots.map((v, slot) => {
+      const ended = () => {
+        if (slot === frontSlot) swap();
+      };
+      v.addEventListener("ended", ended);
+      return () => {
+        v.removeEventListener("ended", ended);
+        v.removeEventListener("canplay", swap);
+      };
+    });
+
+    loadClips(isMobile).then((urls) => {
+      if (cancelled) return;
+      clips = urls;
+      load(0, 0);
+      slots[0].addEventListener("playing", () => setStarted(true), { once: true });
+      slots[0].play().catch(() => {});
+      load(1, 1 % clips.length);
+    });
 
     return () => {
       cancelled = true;
+      clearTimeout(queueTimer);
+      listeners.forEach((off) => off());
     };
   }, []);
 
+  // Clips switch with a straight cut; only the very first one fades in from
+  // black.
+  const slotProps = (slot) => ({
+    muted: true,
+    playsInline: true,
+    preload: "auto",
+    className: "absolute inset-0 w-full h-full object-cover transition-opacity ease-linear",
+    style: {
+      zIndex: front === slot ? 2 : 1,
+      opacity: started && (front === slot || behind === slot) ? 1 : 0,
+      transitionDuration: front === slot && behind === null ? "1200ms" : "0ms",
+    },
+  });
+
   return (
     <section className="fixed inset-0 h-screen z-0 bg-black overflow-hidden">
-      <video
-        ref={videoRef}
-        muted
-        loop
-        playsInline
-        preload="auto"
-        onPlaying={() => setStarted(true)}
-        className="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1200ms] ease-linear"
-        style={{ opacity: started ? 1 : 0 }}
-      />
+      <video ref={slotARef} {...slotProps(0)} />
+      <video ref={slotBRef} {...slotProps(1)} />
 
-      {/* Dark overlay so the logo reads over the video */}
+      {/* Dark overlay so the logo reads over every clip */}
       <div className="absolute inset-0 bg-black/40 pointer-events-none" />
     </section>
   );

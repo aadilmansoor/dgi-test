@@ -8,6 +8,9 @@ const nextConfig = {
     ];
   },
   images: {
+    // Firebase App Hosting switches Next's image resizing off unless this is
+    // set explicitly; without it every tile downloads the full-size original.
+    unoptimized: false,
     // 75 is Next's default; 90 and 95 are used by the hero and process images.
     qualities: [75, 90, 95],
     remotePatterns: [

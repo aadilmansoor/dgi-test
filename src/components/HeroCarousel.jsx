@@ -8,6 +8,18 @@ import { getCollection } from "@/lib/firestore";
 const builtInClips = (res) =>
   Array.from({ length: 11 }, (_, i) => `/videos/hero/${res}/${String(i + 1).padStart(2, "0")}.webm`);
 
+// Firebase Storage's download endpoint takes 2-3s just to answer, every
+// request; the same object on storage.googleapis.com answers in well under a
+// second. Objects in this bucket are publicly readable, so play the fast URL
+// and keep the original, which carries an access token, to fall back to if
+// that ever stops being true.
+const fastUrl = (url) => {
+  const m = /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/([^/]+)\/o\/([^?]+)/.exec(url || "");
+  if (!m) return url;
+  const path = decodeURIComponent(m[2]).split("/").map(encodeURIComponent).join("/");
+  return `https://storage.googleapis.com/${m[1]}/${path}`;
+};
+
 // What the hero plays, in order of preference:
 //   1. the video uploaded in the dashboard (the "single" doc), on its own
 //   2. the split clips in "hero_videos", in their set order
@@ -20,25 +32,23 @@ async function loadClips(isMobile) {
     const docs = await getCollection("hero_videos");
 
     // A video uploaded from the dashboard replaces the clips entirely.
+    const pick = (d) => (isMobile && d.mobileUrl) || d.url;
+    const result = (docs, thumb) => ({
+      urls: docs.map((d) => fastUrl(pick(d))),
+      originals: docs.map(pick),
+      poster: thumb ? { url: fastUrl(thumb), original: thumb } : null,
+    });
+
     const uploaded = docs.find((d) => d.single && d.active && d.url);
-    if (uploaded) {
-      return {
-        urls: [(isMobile && uploaded.mobileUrl) || uploaded.url],
-        poster: uploaded.thumbUrl || null,
-      };
-    }
+    if (uploaded) return result([uploaded], uploaded.thumbUrl);
 
     const clips = docs
       .filter((d) => d.url && !d.single)
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-    if (clips.length) {
-      return {
-        urls: clips.map((d) => (isMobile && d.mobileUrl) || d.url),
-        poster: clips[0].thumbUrl || null,
-      };
-    }
+    if (clips.length) return result(clips, clips[0].thumbUrl);
   } catch {}
-  return { urls: builtInClips(isMobile ? 720 : 1080), poster: null };
+  const urls = builtInClips(isMobile ? 720 : 1080);
+  return { urls, originals: urls, poster: null };
 }
 
 // Home hero: the clips play one after another, pinned behind the page while
@@ -64,6 +74,7 @@ export default function HeroCarousel() {
     const slots = [slotARef.current, slotBRef.current];
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
     let clips = [];
+    let originals = [];
     let cancelled = false;
     const clipIn = [0, 1];  // clip index loaded in each slot
     let frontSlot = 0;
@@ -102,21 +113,35 @@ export default function HeroCarousel() {
       }, 150);
     };
 
+    // The fast URL relies on the bucket staying publicly readable. If it ever
+    // doesn't, fall back to the original token URL rather than show nothing.
+    const failed = (slot) => () => {
+      const original = originals[clipIn[slot]];
+      if (!original || slots[slot].src === original) return;
+      slots[slot].src = original;
+      slots[slot].load();
+      if (slot === frontSlot) slots[slot].play().catch(() => {});
+    };
+
     const listeners = slots.map((v, slot) => {
       const ended = () => {
         if (slot === frontSlot) swap();
       };
+      const error = failed(slot);
       v.addEventListener("ended", ended);
+      v.addEventListener("error", error);
       return () => {
         v.removeEventListener("ended", ended);
+        v.removeEventListener("error", error);
         v.removeEventListener("canplay", swap);
       };
     });
 
-    loadClips(isMobile).then(({ urls, poster }) => {
+    loadClips(isMobile).then((loaded) => {
       if (cancelled) return;
-      setPoster(poster);
-      clips = urls;
+      setPoster(loaded.poster);
+      clips = loaded.urls;
+      originals = loaded.originals;
       load(0, 0);
       // One video: let it loop itself rather than cut to a second copy of the
       // same file, which would download it twice.
@@ -181,7 +206,10 @@ export default function HeroCarousel() {
           video fades in over it. Black when the clip has no saved frame. */}
       {poster && (
         <img
-          src={poster}
+          src={poster.url}
+          onError={(e) => {
+            if (e.currentTarget.src !== poster.original) e.currentTarget.src = poster.original;
+          }}
           alt=""
           aria-hidden
           className="absolute inset-0 z-0 w-full h-full object-cover"

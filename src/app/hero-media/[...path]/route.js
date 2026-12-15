@@ -30,6 +30,12 @@ async function serve(request, params, method) {
 
   const url = `https://storage.googleapis.com/${BUCKET}/${segments.map(encodeURIComponent).join("/")}`;
   const range = request.headers.get("range");
+  // Browsers ask for the whole file as "bytes=0-", which upstream answers with
+  // a 206 that CDNs refuse to cache. Asking for no range instead gets a plain
+  // 200 that they will cache, and a client that sent Range must accept one.
+  // Genuine partial requests (iOS probes with "bytes=0-1" first) still pass
+  // through, and Vary keeps their answers out of the cached full response.
+  const whole = !range || /^bytes\s*=\s*0-\s*$/i.test(range);
 
   let upstream;
   try {
@@ -38,7 +44,7 @@ async function serve(request, params, method) {
     // Next's data cache.
     upstream = await fetch(url, {
       method,
-      headers: range ? { Range: range } : undefined,
+      headers: whole ? undefined : { Range: range },
       cache: "no-store",
     });
   } catch (e) {

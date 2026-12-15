@@ -64,8 +64,12 @@ async function serve(request, params, method) {
   headers.set("accept-ranges", "bytes");
   // Safe forever: the path changes whenever the file does.
   headers.set("cache-control", "public, max-age=31536000, s-maxage=31536000, immutable");
-  // A cached full response must never be served to a request for one byte.
-  headers.set("vary", "range");
+  // Deliberately no "Vary: range". Google's CDN refuses to cache a response
+  // whose Vary names a header outside its allowed set, so adding it meant this
+  // route was never cached on App Hosting - measured: every request a MISS,
+  // while /llms.txt with the same Next headers but no "range" gets a HIT. The
+  // CDN serves byte ranges out of the cached full object itself, so nothing
+  // needs guarding here.
 
   return new Response(method === "HEAD" ? null : upstream.body, {
     status: upstream.status,

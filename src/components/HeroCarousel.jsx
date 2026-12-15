@@ -45,6 +45,8 @@ export default function HeroCarousel() {
   const [started, setStarted] = useState(false);  // first clip is playing
   const [poster, setPoster] = useState(null);     // first clip's frame, shown while it loads
   const [loaderGone, setLoaderGone] = useState(false); // loading screen has faded out
+  const [gaveUp, setGaveUp] = useState(false);    // clip is taking too long; show the page anyway
+  const ready = started || gaveUp;
 
   useEffect(() => {
     const slots = [slotARef.current, slotBRef.current];
@@ -116,6 +118,33 @@ export default function HeroCarousel() {
     };
   }, []);
 
+  // Never hold the page behind the loading screen: if the clip hasn't started
+  // by now, let people in anyway (the poster is already showing behind it).
+  useEffect(() => {
+    const t = setTimeout(() => setGaveUp(true), 8000);
+    return () => clearTimeout(t);
+  }, []);
+
+  // Scrolling while the loading screen is up would fly the hero logo into the
+  // navbar before the page is even ready, so hold the page still until it goes.
+  // A class on <html> rather than body.style, which Header also writes to for
+  // its mobile menu.
+  // The CSS stops wheel and touch scrolling; pinning to the top also undoes
+  // any scrolling that happened before the page's JavaScript loaded, since the
+  // loading screen is already on screen by then.
+  useEffect(() => {
+    if (loaderGone) return;
+    const html = document.documentElement;
+    const pin = () => window.scrollTo({ top: 0, behavior: "instant" });
+    html.classList.add("hero-loading");
+    pin();
+    window.addEventListener("scroll", pin, { passive: true });
+    return () => {
+      html.classList.remove("hero-loading");
+      window.removeEventListener("scroll", pin);
+    };
+  }, [loaderGone]);
+
   // Clips switch with a straight cut; only the very first one fades in from
   // black.
   const slotProps = (slot) => ({
@@ -157,9 +186,9 @@ export default function HeroCarousel() {
     {!loaderGone && (
       <div
         aria-hidden
-        onTransitionEnd={() => started && setLoaderGone(true)}
-        className={`fixed inset-0 z-[60] bg-[#0b0b0d] transition-opacity duration-700 ease-out ${
-          started ? "opacity-0 pointer-events-none" : "opacity-100"
+        onTransitionEnd={() => ready && setLoaderGone(true)}
+        className={`fixed inset-0 z-[60] touch-none bg-[#0b0b0d] transition-opacity duration-700 ease-out ${
+          ready ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(114,27,36,0.38),transparent_62%)]" />

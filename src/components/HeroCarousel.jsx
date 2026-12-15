@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Loader2 } from "lucide-react";
 import { getCollection } from "@/lib/firestore";
 
 // Built-in clips, used when the dashboard has no hero videos (or Firestore
@@ -143,6 +144,15 @@ export default function HeroCarousel() {
       )}
       <video ref={slotARef} {...slotProps(0)} />
       <video ref={slotBRef} {...slotProps(1)} />
+
+      {/* Spins until the opening clip actually plays; low enough to clear the
+          centred logo. */}
+      {!started && (
+        <Loader2
+          aria-hidden
+          className="absolute bottom-12 left-1/2 z-20 -translate-x-1/2 w-7 h-7 text-white/70 animate-spin motion-reduce:animate-none"
+        />
+      )}
 
       {/* Dark overlay so the logo reads over every clip */}
       <div className="absolute inset-0 bg-black/40 pointer-events-none" />

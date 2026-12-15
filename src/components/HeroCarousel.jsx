@@ -8,21 +8,33 @@ import { getCollection } from "@/lib/firestore";
 const builtInClips = (res) =>
   Array.from({ length: 11 }, (_, i) => `/videos/hero/${res}/${String(i + 1).padStart(2, "0")}.webm`);
 
-// The split clips managed in the dashboard ("hero_videos"), in their set
-// order; phones get the smaller mobileUrl copy when there is one. The joined
-// "single" doc, if present, is ignored here. Without any clips, the built-in
-// ones play. The poster is the first clip's own saved frame (thumbUrl), shown
-// while that clip loads; if the clip has none, there is no poster (black), so
-// it can never show the wrong frame.
+// What the hero plays, in order of preference:
+//   1. the video uploaded in the dashboard (the "single" doc), on its own
+//   2. the split clips in "hero_videos", in their set order
+//   3. the built-in clips shipped with the site
+// Phones get the smaller mobileUrl copy when there is one. The poster is the
+// first clip's own saved frame (thumbUrl), shown while that clip loads; if it
+// has none there is no poster (black), so it can never show a wrong frame.
 async function loadClips(isMobile) {
   try {
-    const docs = (await getCollection("hero_videos"))
+    const docs = await getCollection("hero_videos");
+
+    // A video uploaded from the dashboard replaces the clips entirely.
+    const uploaded = docs.find((d) => d.single && d.active && d.url);
+    if (uploaded) {
+      return {
+        urls: [(isMobile && uploaded.mobileUrl) || uploaded.url],
+        poster: uploaded.thumbUrl || null,
+      };
+    }
+
+    const clips = docs
       .filter((d) => d.url && !d.single)
       .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-    if (docs.length) {
+    if (clips.length) {
       return {
-        urls: docs.map((d) => (isMobile && d.mobileUrl) || d.url),
-        poster: docs[0].thumbUrl || null,
+        urls: clips.map((d) => (isMobile && d.mobileUrl) || d.url),
+        poster: clips[0].thumbUrl || null,
       };
     }
   } catch {}
@@ -106,9 +118,12 @@ export default function HeroCarousel() {
       setPoster(poster);
       clips = urls;
       load(0, 0);
+      // One video: let it loop itself rather than cut to a second copy of the
+      // same file, which would download it twice.
+      slots[0].loop = clips.length === 1;
       slots[0].addEventListener("playing", () => setStarted(true), { once: true });
       slots[0].play().catch(() => {});
-      load(1, 1 % clips.length);
+      if (clips.length > 1) load(1, 1);
     });
 
     return () => {

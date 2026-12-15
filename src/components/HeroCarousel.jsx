@@ -8,16 +8,15 @@ import { getCollection } from "@/lib/firestore";
 const builtInClips = (res) =>
   Array.from({ length: 11 }, (_, i) => `/videos/hero/${res}/${String(i + 1).padStart(2, "0")}.webm`);
 
-// Firebase Storage's download endpoint takes 2-3s just to answer, every
-// request; the same object on storage.googleapis.com answers in well under a
-// second. Objects in this bucket are publicly readable, so play the fast URL
-// and keep the original, which carries an access token, to fall back to if
-// that ever stops being true.
+// Firebase Storage takes 2-3s to answer every request and has no CDN in front
+// of it. /hero-media streams the same object through this site instead, so the
+// host's CDN serves it from an edge. The original URL, which carries an access
+// token, is kept to fall back to if the proxy ever fails.
 const fastUrl = (url) => {
-  const m = /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/([^/]+)\/o\/([^?]+)/.exec(url || "");
+  const m = /^https:\/\/firebasestorage\.googleapis\.com\/v0\/b\/[^/]+\/o\/([^?]+)/.exec(url || "");
   if (!m) return url;
-  const path = decodeURIComponent(m[2]).split("/").map(encodeURIComponent).join("/");
-  return `https://storage.googleapis.com/${m[1]}/${path}`;
+  const path = decodeURIComponent(m[1]).split("/").map(encodeURIComponent).join("/");
+  return `/hero-media/${path}`;
 };
 
 // What the hero plays, in order of preference:

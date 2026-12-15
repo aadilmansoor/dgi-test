@@ -280,6 +280,7 @@
 
 /* Nothing scrolls behind the loading screen. On <html> because the Header
    writes body's inline overflow for its mobile menu. */
-html.hero-loading {
+html.hero-loading,
+html.hero-loading body {
   overflow: hidden;
 }

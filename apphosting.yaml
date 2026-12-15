@@ -31,11 +31,10 @@ env:
     value: "G-GF7MMFN950"
     availability: [BUILD, RUNTIME]
 
-  # Email (Resend). Team alerts for enquiries and newsletter sign-ups go to
-  # NOTIFY_EMAIL; the API key lives in Cloud Secret Manager.
-  - variable: NOTIFY_EMAIL
-    value: snapinfinity2024@gmail.com
-    availability: [RUNTIME]
+  # Email (Resend). The API key lives in Cloud Secret Manager.
+  # NOTIFY_EMAIL is deliberately absent: left unset, team alerts for enquiries
+  # and newsletter sign-ups fall back to the info@ address in lib/email.js.
+  # It is set in .env.local instead, so local testing mails the developer.
   - variable: RESEND_API_KEY
     secret: RESEND_API_KEY
     availability: [RUNTIME]

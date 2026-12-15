@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2 } from "lucide-react";
 import { getCollection } from "@/lib/firestore";
 
 // Built-in clips, used when the dashboard has no hero videos (or Firestore
@@ -45,6 +44,7 @@ export default function HeroCarousel() {
   const [behind, setBehind] = useState(null);     // previous slot, kept a moment under the cut
   const [started, setStarted] = useState(false);  // first clip is playing
   const [poster, setPoster] = useState(null);     // first clip's frame, shown while it loads
+  const [loaderGone, setLoaderGone] = useState(false); // loading screen has faded out
 
   useEffect(() => {
     const slots = [slotARef.current, slotBRef.current];
@@ -131,6 +131,7 @@ export default function HeroCarousel() {
   });
 
   return (
+    <>
     <section className="fixed inset-0 h-screen z-0 bg-black overflow-hidden">
       {/* First clip's own saved frame, shown at once while the clip loads; the
           video fades in over it. Black when the clip has no saved frame. */}
@@ -145,17 +146,35 @@ export default function HeroCarousel() {
       <video ref={slotARef} {...slotProps(0)} />
       <video ref={slotBRef} {...slotProps(1)} />
 
-      {/* Spins until the opening clip actually plays; low enough to clear the
-          centred logo. */}
-      {!started && (
-        <Loader2
-          aria-hidden
-          className="absolute bottom-12 left-1/2 z-20 -translate-x-1/2 w-7 h-7 text-white/70 animate-spin motion-reduce:animate-none"
-        />
-      )}
-
       {/* Dark overlay so the logo reads over every clip */}
       <div className="absolute inset-0 bg-black/40 pointer-events-none" />
     </section>
+
+    {/* Branded loading screen on its own background, above everything, until
+        the hero is ready. Its mark sits where AnimatedLogo's does and at the
+        same size, so fading the screen out leaves the logo in place rather
+        than swapping one for another. */}
+    {!loaderGone && (
+      <div
+        aria-hidden
+        onTransitionEnd={() => started && setLoaderGone(true)}
+        className={`fixed inset-0 z-[60] bg-[#0b0b0d] transition-opacity duration-700 ease-out ${
+          started ? "opacity-0 pointer-events-none" : "opacity-100"
+        }`}
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(114,27,36,0.38),transparent_62%)]" />
+        {/* Centring lives on the wrapper: the breathing animation owns the
+            img's transform. */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <img
+            src="/images/Group 36.png"
+            alt=""
+            className="hero-loader-mark w-auto"
+            style={{ height: "min(clamp(200px, 30vh, 380px), 40vw)" }}
+          />
+        </div>
+      </div>
+    )}
+    </>
   );
 }
